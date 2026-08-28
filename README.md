@@ -30,21 +30,7 @@ This project answers those questions using **MySQL** on a dataset of **10,000 st
 
 The flat CSV was modelled into a small **normalized relational schema** — a real design step, not just an import.
 
-```
-┌──────────────┐         ┌────────────────────────┐
-│   colleges   │ 1 ──── N│        students        │
-│──────────────│         │────────────────────────│
-│ college_id PK│         │ student_id PK          │
-└──────────────┘         │ college_id FK          │
-                         │ iq, prev_sem_result    │
-                         │ cgpa, academic_perf    │
-                         │ internship_experience  │
-                         │ extra_curricular_score │
-                         │ communication_skills   │
-                         │ projects_completed     │
-                         │ placement              │
-                         └────────────────────────┘
-```
+![CampusHire Entity Relationship Diagram](er_diagram/campushire_erd.png)
 
 - **One college → many students** (1:N), enforced with a foreign key.
 - A **surrogate `student_id`** primary key was added (the source data had none).
